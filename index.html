@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entries from my diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fff;
+      color: #111;
+      font-family: 'Cormorant Garamond', 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      cursor: pointer;
+      padding: 2rem;
+      user-select: none;
+    }
+
+    #home h1 {
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-align: center;
+      line-height: 1.3;
+      transition: text-decoration-color 0.3s ease;
+    }
+
+    #home:hover h1 {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+
+    #entry {
+      display: none;
+      max-width: 28rem;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      margin: 0 auto;
+      min-height: 100vh;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    #entry.visible {
+      display: flex;
+    }
+
+    #entry-title {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+
+    #entry-body {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    #entry-body p {
+      margin-bottom: 0.7em;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    nav a {
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      color: #111;
+      text-decoration: none;
+      opacity: 0.3;
+      transition: opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="home" onclick="showRandomEntry()">
+    <h1>entries from my diary</h1>
+  </div>
+
+  <div id="entry">
+    <h2 id="entry-title"></h2>
+    <div id="entry-body"></div>
+    <nav>
+      <a onclick="goHome()">Return</a>
+      <a onclick="showRandomEntry()">Another</a>
+    </nav>
+  </div>
+
+  <script>
+    const beings = [
+      {
+        title: "the monster",
+        body: [
+          "About four meters tall, with overgrown limbs, long claw-like fingers, and a broad slumped torso. It is pitch black, featureless but for two circular white eyes that glow without heat. It appears in the corners of living rooms, always at night, always crouching, always blocking the way out.",
+          "The monster does not attack. It does not speak. It watches. Those who have seen it report that it looks more frightened than they are, though no one can explain how they know this. It seems to be waiting for something\u2014an invitation, perhaps, or a command. Some who have lived with it long enough begin to want things from it: for it to come closer, to follow them to bed, to stand guard while they sleep.",
+          "It is believed the monster is not summoned intentionally, though this cannot always be confirmed. There are, it is said, other monsters\u2014and this one may exist to keep them at bay."
+        ]
+      },
+      {
+        title: "the house on top of the hill",
+        body: [
+          "A white house with orange tiles and small square windows, situated at the top of a hill thick with dark pine trees. It can only be reached by ascending a series of shallow pools arranged like steps, each lined with tiny jade tiles. The water in the first pool is clear. In the others, it grows darker.",
+          "The house has been seen in dreams by at least two people who had never met. Both describe the same details: the blue stillness of the moonlit air, the feeling of being watched by the house itself, and\u2014most disturbingly\u2014the tadpoles. Thousands of them, dying and thrashing in the shallow water, hitting bare legs, making a sound like roaring.",
+          "When found in the waking world, on a mountain outside Vila Me\u00e3, the house was real. The pools were overgrown. There were no tadpoles, only a single frog. The house looked back at its visitors the same way it had in the dream. Those who go there return with headaches and a reluctance to speak about what they saw."
+        ]
+      },
+      {
+        title: "the tadpoles",
+        body: [
+          "They appear in jade-tiled pools on a hillside, always at night, always dying. They are uncountable. They thrash against bare skin and against each other with a violence that seems impossible for creatures so small. Together they produce a deafening roar, like the sound of a river heard from inside it.",
+          "The tadpoles have been reported in dreams but never convincingly in the waking world. They seem to function as guardians or warnings: they are encountered on the way to something, never at the destination itself. Their dying is theatrical and endless\u2014they do not become frogs. In their place, when the dreamer finally arrives, there is only one frog, sitting still and unbothered.",
+          "It is not clear what they are protecting, or from whom."
+        ]
+      },
+      {
+        title: "the clone",
+        body: [
+          "She is identical in almost every respect to the original, differing only in minor cosmetic choices: shorter hair, manicured nails, no back tattoo. She shares the same scar on the left hand and arm, which suggests the cloning was performed within the last five years. The procedure is known to be expensive and experimental. No one has determined who commissioned it, or why.",
+          "The clone is driven by a single, unwavering impulse: to kill the original. She has attempted this three times. The first, on a nudist beach in Alentejo, with her bare fists. The second, with her car, in the rain. Both attempts were unsuccessful and punished with community service. No authority appeared troubled by the existence of the clone itself.",
+          "The original, for her part, eventually resolved to kill the clone first. She bought a cheap pistol and drove to the clone\u2019s city. She reached for the wrong pocket. She looked up. The third attempt was the clone\u2019s, and this time she had a gun too."
+        ]
+      },
+      {
+        title: "the scar",
+        body: [
+          "Found on the left hand and arm of both the original and her clone. It is the proof of shared history\u2014evidence that at some point in the last five years, a body was copied so faithfully that even its accidents were preserved.",
+          "The scar predates the cloning, which means it belongs to the original, but now it belongs to both. It is the kind of detail that makes a person nauseous when they think about it too long: that violence done to one body can be inherited by another, that a wound can outlive its context.",
+          "Neither the original nor the clone has spoken publicly about how the scar was acquired."
+        ]
+      },
+      {
+        title: "the ghost",
+        body: [
+          "Summoned deliberately to fill the empty side of a bed, though the summoner will not say how. It arrived as requested but proved immediately disagreeable: it banged doors, opened windows at odd hours, tugged at sheets, and frightened the cat out of the bedroom. It occupied the right side of the bed with a cold non-presence that could be felt but not seen.",
+          "A priest was paid \u20AC250 to exorcise it. He advised the removal of all mirrors and the nightly burning of incense. The ghost ignored these measures entirely.",
+          "One night, during the witching hours, the ghost pressed the summoner into the mattress, restrained her arms above her head, and drew close to her face. Her lips turned frigid. The bed frame trembled. She did not scream. It would not have been appropriate.",
+          "After that night, the ghost never returned. Its absence is reported as a loss."
+        ]
+      },
+      {
+        title: "the second pillow",
+        body: [
+          "An ordinary pillow placed on the unoccupied side of a bed. Its emptiness is its defining feature. Sleeping with one pillow feels lonely; sleeping with two feels lonelier, because the second pillow implies a missing person rather than mere solitude.",
+          "Lying in the middle of the bed was attempted as a remedy, reportedly inspired by a film. It did not work. The second pillow was restored.",
+          "It was the inadequacy of the second pillow that led, eventually, to the summoning of a ghost. In this way the pillow may be considered the true origin of the haunting\u2014not a supernatural object in itself, but the condition that made the supernatural necessary."
+        ]
+      },
+      {
+        title: "the ring",
+        body: [
+          "A gold wedding band, slightly dull, engraved on the inside with a woman\u2019s name and the date September 1998. It was found inside a sealed pack of Marlboro cigarettes purchased at a supermarket\u2014not a tobacco shop, which is, by tradition, where cigarettes ought to be bought.",
+          "The ring belonged to the finder\u2019s father. The name engraved was the finder\u2019s mother\u2019s. No explanation has been offered for how a wedding band from 1998 came to rest inside a factory-sealed cigarette pack. The finder held it in her palm and was overwhelmed by disgust\u2014the specific disgust, she notes, that she always feels when confronted with the surreal.",
+          "She hid the ring in her underwear drawer. She checked on it regularly. She sold it months later, needing the money. She never smoked again, fearing what the next pack might contain."
+        ]
+      },
+      {
+        title: "the pack of marlboro",
+        body: [
+          "A standard red pack, purchased at a supermarket alongside groceries. It felt wrong immediately\u2014too stuffed, too heavy. When tapped against the palm in the customary pre-smoking ritual, it did not make its usual sound. The tobacco did not shift as it should.",
+          "Inside were twenty neat cigarettes and one gold ring. The cigarettes surrounding the ring were crushed. None of the twenty were ever smoked.",
+          "The pack is notable not for what it contained but for what it ended. Its finder never bought tobacco again. The fear was not of nicotine or cancer but of revelation\u2014that ordinary objects, properly opened, might disclose things that were supposed to stay hidden."
+        ]
+      },
+      {
+        title: "the man at the inn",
+        body: [
+          "An older gentleman, shorter than average, with calloused hands that he rubbed constantly, as if to confirm his fingers were still attached. He had been drinking all night at the bar of an inn just outside a tunnel near Vila Me\u00e3. He was sharp for a drunk\u2014his directions were precise, his observations correct.",
+          "He had come to the region to buy land. That is how he found the house\u2014the white house with the orange tiles, the one from the dream. He recognized it immediately. He did not question whether it was the same house. He simply knew.",
+          "When a stranger at the bar began describing the same dream, he accused her of lying. Then he asked her to drive. His car was a white Fiat Uno, impossibly pristine. He said \u201CI\u2019m glad you\u2019re here\u201D and seemed surprised to hear himself say it. He did not speak again after they reached the house."
+        ]
+      },
+      {
+        title: "the white fiat uno",
+        body: [
+          "An old model, make and year uncertain, in a condition that defied its age. The paint was intact and shone in a moonless night, as though it had arrived from another decade without passing through the intervening years. It belonged to the man at the inn.",
+          "It was driven up a dirt mountain road by a woman who was not a confident driver. She worried about the dust. She considered offering to pay for a cleaning. She didn\u2019t.",
+          "The car\u2019s headlights were the only source of light on the mountain. No other vehicle was seen. It is not recorded what happened to the Fiat after that night, or how the woman got back to the inn."
+        ]
+      },
+      {
+        title: "the moon",
+        body: [
+          "She appears in multiple accounts, always watching, always implicated. Over the house on the hill, she turns everything blue and still. On the mountain road, she is high and stalking. In the dream, she is the one who makes the silence feel deliberate.",
+          "It is suspected that the moon is responsible for the shared dream of the house\u2014that she cast it upon both dreamers independently, for reasons of her own. This has not been proven. The moon does not explain herself.",
+          "She is referred to, always, as \u201Cshe.\u201D"
+        ]
+      },
+      {
+        title: "the cat",
+        body: [
+          "A cat of unspecified breed or colour, known only through its absence. It once slept in the bedroom but was frightened away by the ghost and its door-banging, window-opening, sheet-tugging habits.",
+          "The cat\u2019s judgement proved sound: it refused to coexist with the supernatural. It is not known whether the cat returned after the ghost\u2019s departure, or whether it had found, by then, a quieter room."
+        ]
+      }
+    ];
+
+    let lastIndex = -1;
+
+    function showRandomEntry() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * beings.length);
+      } while (index === lastIndex && beings.length > 1);
+      lastIndex = index;
+
+      const being = beings[index];
+      document.getElementById('home').style.display = 'none';
+
+      const entryEl = document.getElementById('entry');
+      entryEl.classList.add('visible');
+      entryEl.classList.remove('fade-in');
+      void entryEl.offsetWidth;
+      entryEl.classList.add('fade-in');
+
+      document.getElementById('entry-title').textContent = being.title;
+      document.getElementById('entry-body').innerHTML = being.body
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      document.getElementById('entry').classList.remove('visible');
+      document.getElementById('entry').classList.remove('fade-in');
+      document.getElementById('home').style.display = 'flex';
+
+      const homeEl = document.getElementById('home');
+      homeEl.classList.remove('fade-in');
+      void homeEl.offsetWidth;
+      homeEl.classList.add('fade-in');
+    }
+  </script>
+</body>
+</html>
